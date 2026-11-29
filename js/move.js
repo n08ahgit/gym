@@ -24,7 +24,8 @@ export const onNewHome = () => location.hostname === NEW_HOST || location.hostna
 
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // ohne I, O, 0, 1 (Verwechslung)
 const enc = new TextEncoder();
-const b64 = (u8) => btoa(String.fromCharCode(...u8));
+// stückweise, sonst „Maximum call stack size exceeded“ bei großen Datenmengen
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const hex = (u8) => [...u8].map((x) => x.toString(16).padStart(2, '0')).join('');
 const sha = async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
