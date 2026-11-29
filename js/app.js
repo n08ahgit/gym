@@ -647,16 +647,16 @@ if (['food', 'progress'].includes(qs.get('tab')) && !hasActive()) {
   if (qs.get('bw')) openWeigh();
   history.replaceState(null, '', location.pathname + '?app');
 }
-// ---------- Umzug: alte Adresse → iterlift.com (Daten per Umzugscode mitnehmen) ----------
+// ---------- Umzug: alte Adresse (iterlift.com) → gymapp-de.pages.dev (Daten per Umzugscode mitnehmen) ----------
 let mv = null;
-const moveTarget = () => (mv.MOVE_LIVE ? mv.NEW_HOME : 'https://gymapp-de.pages.dev');
+const moveTarget = () => mv.NEW_HOME;
 const moveHost = () => moveTarget().replace('https://', '');
 
 /** Alte App: Umzugscode erzeugen und erklären, wie es weitergeht. */
 export function openMoveOut() {
   const acctUser = (() => { try { return JSON.parse(localStorage.getItem('gym.acct') || 'null')?.u; } catch { return null; } })();
   openSheet(`<h2 class="sheet-title">Neue Adresse: ${moveHost()}</h2>
-    <p>Die App heißt jetzt <b>ITERLIFT</b> und läuft unter <b>${moveHost()}</b>. Deine Daten liegen noch hier – so nimmst du alles mit:</p>
+    <p><b>ITERLIFT</b> läuft ab jetzt nur noch unter <b>${moveHost()}</b>, diese Adresse wird abgeschaltet. Deine Daten liegen noch hier – so nimmst du alles mit:</p>
     ${acctUser ? `<p class="muted small">Du hast ein Konto (<b>${esc(acctUser)}</b>): Neue Adresse öffnen, zum Home-Bildschirm hinzufügen, dort anmelden – fertig. Oder den Umzugscode nehmen.</p>` : ''}
     <div id="moveBox"><button class="btn primary big full" data-action="mkcode">Umzugscode erstellen</button></div>
     <p class="muted small">Mitteilungen danach in der neuen App wieder einschalten.</p>`, {

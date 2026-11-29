@@ -7,7 +7,7 @@
 // eine neue Version sofort (während eines Workouts erst danach).
 // =============================================================
 
-const CACHE = 'gym-v95';
+const CACHE = 'gym-v96';
 
 const FILES = [
   './',

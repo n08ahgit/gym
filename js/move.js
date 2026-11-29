@@ -13,14 +13,15 @@
 import { PUSH_SERVER } from './push-config.js';
 import { exportJSON, importJSON, data } from './store.js';
 
-export const NEW_HOST = 'iterlift.com';
-export const NEW_HOME = 'https://iterlift.com';
-/** Erst auf true stellen, wenn iterlift.com wirklich erreichbar ist. */
+// 29.11.2026: Domain iterlift.com gekündigt → Heimat ist wieder gymapp-de.pages.dev.
+// Wer schon auf iterlift.com war, nimmt seine Daten per Umzugscode zurück.
+export const NEW_HOST = 'gymapp-de.pages.dev';
+export const NEW_HOME = 'https://gymapp-de.pages.dev';
 export const MOVE_LIVE = true;
 
-/** Läuft die App noch unter einer alten Adresse? */
-export const onOldHome = () => /(\.pages\.dev|\.github\.io)$/.test(location.hostname);
-export const onNewHome = () => location.hostname === NEW_HOST || location.hostname === 'www.' + NEW_HOST;
+/** Läuft die App unter einer alten Adresse (iterlift.com, GitHub Pages)? */
+export const onOldHome = () => /(^|\.)iterlift\.com$|\.github\.io$/.test(location.hostname);
+export const onNewHome = () => location.hostname === NEW_HOST;
 
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // ohne I, O, 0, 1 (Verwechslung)
 const enc = new TextEncoder();
