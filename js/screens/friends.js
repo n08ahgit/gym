@@ -234,9 +234,9 @@ export const friendsScreen = {
       }
       await publishMe(true);
       const url = shortLink();
-      const text = `${data.profile.name} lädt dich zur Gym-Rangliste ein.\nMein Code: ${shortCode()}\n\nApp kostenlos installieren und beitreten:`;
+      const text = `${data.profile.name} lädt dich zur ITERLIFT-Rangliste ein.\nMein Code: ${shortCode()}\n\nApp kostenlos installieren und beitreten:`;
       if (navigator.share) {
-        try { await navigator.share({ title: 'Gym-Rangliste', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+        try { await navigator.share({ title: 'ITERLIFT-Rangliste', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
       }
       try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Einladung kopiert'); } catch { prompt('Kopieren:', url); }
     },

@@ -102,19 +102,20 @@ async function shortInviteInfo() {
 
 async function render() {
   const inv = (await shortInviteInfo()) || inviteFrom(location.hash);
-  document.title = 'Gym – Trainingsplan & Workout-Tracker';
+  document.title = 'ITERLIFT – built by repetition';
   const root = document.getElementById('app');
   root.className = 'landing';
   root.innerHTML = `${/github\.io$/.test(location.hostname) ? '<a class="ld-move" href="https://gymapp-de.pages.dev">Die App ist umgezogen: <b>gymapp-de.pages.dev</b> →</a>' : ''}
     <header class="ld-hero">
       <img class="ld-icon" src="icons/icon-192.png" alt="" width="72" height="72">
+      <p class="ld-brand">ITERLIFT <span>– built by repetition</span></p>
       <h1>Dein Training.<br>Klar geplant, sauber getrackt.</h1>
       <p class="ld-lead">Trainingsplan, Workout-Tracker mit Pausen-Timer, Kalorien, Fortschritt und Rangliste mit Freunden. Kostenlos, ohne Konto, ohne Werbung. Für iPhone und Android.</p>
       <a class="btn primary big ld-cta" href="#installieren">${isIOS || isAndroid ? 'App installieren' : 'So bekommst du die App'}</a>
     </header>
 
     ${inv ? `<section class="ld-invite">
-      <h2>${inv.name ? `${esc(inv.name)} lädt dich zur Gym-Rangliste ein` : 'Einladung zur Gym-Rangliste'}</h2>
+      <h2>${inv.name ? `${esc(inv.name)} lädt dich zur ITERLIFT-Rangliste ein` : 'Einladung zur ITERLIFT-Rangliste'}</h2>
       ${inv.code.length === 6
         ? `<div class="ld-code" aria-label="Einladungscode">${esc(inv.code)}</div>
            <p>1. App unten installieren · 2. App öffnen → <b>Freunde</b> · 3. Bei <b>Freund hinzufügen</b> diesen Code eingeben.</p>

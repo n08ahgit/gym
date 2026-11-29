@@ -41,7 +41,7 @@ const keyBytes = (s) => {
 /** Einschalten (muss aus einem Tipp heraus aufgerufen werden). */
 export async function enable() {
   const perm = await Notification.requestPermission();
-  if (perm !== 'granted') throw new Error(perm === 'denied' ? 'Mitteilungen sind blockiert – in den iPhone-Einstellungen für „Gym“ erlauben.' : 'Mitteilungen nicht erlaubt.');
+  if (perm !== 'granted') throw new Error(perm === 'denied' ? 'Mitteilungen sind blockiert – in den iPhone-Einstellungen für „ITERLIFT“ erlauben.' : 'Mitteilungen nicht erlaubt.');
   const reg = await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC) });
