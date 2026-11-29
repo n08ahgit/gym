@@ -172,9 +172,10 @@ export async function openShop(reason = '') {
     ${reason ? `<p class="sheet-sub">${esc(reason)}</p>` : ''}
     <p class="muted small">Nur für Verbraucher ab 18 Jahren mit Wohnsitz in der EU. Zahlung per Kredit- oder Debitkarte über Stripe.</p>
     <div class="order-card">
-      <div class="order-line"><span><b>${n} KI-Scans</b><br><span class="muted small">Einmalkauf, kein Abo · verfallen nicht · für den KI-Kalorien-Scan (Foto oder Text) in dieser Web-App · braucht Internet, für Fotos eine Kamera</span></span><b class="order-price">${price}</b></div>
+      <div class="order-line"><span><b>${n} KI-Scans</b><br><span class="muted small">Einmalkauf, kein Abo · kein Verfall · für den KI-Kalorien-Scan (Foto oder Text) in dieser Web-App · braucht Internet, für Fotos eine Kamera</span></span><b class="order-price">${price}</b></div>
       <div class="order-line total"><span>Gesamtpreis</span><b>${price}</b></div>
       <p class="muted small">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Keine weiteren Kosten, keine Laufzeit. Es gilt das gesetzliche Gewährleistungsrecht.</p>
+      ${st.serviceUntil ? `<p class="muted small">Der KI-Scan wird bis ${String(st.serviceUntil).split('-').reverse().join('.')} angeboten. Bis dahin nicht genutzte Scans erstatten wir anteilig.</p>` : ''}
       ${w.left != null ? `<p class="muted small">Aktuell übrig: ${w.left} Scans</p>` : ''}
     </div>
     <label class="check-row"><input type="checkbox" id="bAge"><span>Ich bin mindestens 18 Jahre alt und wohne in der EU.</span></label>
