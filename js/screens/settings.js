@@ -62,8 +62,7 @@ export const settingsScreen = {
         </section>
 
         <section class="card list-card set-list legal-list" id="legalList">
-          ${['impressum', 'datenschutz', 'agb', 'widerruf', 'lizenzen'].map((k) => `<button class="list-row set-row" data-action="legal" data-k="${k}" hidden><span class="lr-main"><span class="lr-title">${LEGAL[k]}</span></span><span class="chev">${ICON.chev}</span></button>`).join('')}
-          <button class="list-row set-row" data-action="widerrufen"><span class="lr-main"><span class="lr-title">Vertrag widerrufen</span><span class="lr-sub">Für gekaufte KI-Scans</span></span><span class="chev">${ICON.chev}</span></button>
+          ${['datenschutz', 'lizenzen'].map((k) => `<button class="list-row set-row" data-action="legal" data-k="${k}" hidden><span class="lr-main"><span class="lr-title">${LEGAL[k]}</span></span><span class="chev">${ICON.chev}</span></button>`).join('')}
         </section>
 
         <section class="card list-card set-list">

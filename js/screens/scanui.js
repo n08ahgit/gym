@@ -245,7 +245,6 @@ export async function openScanSettings() {
       <button class="btn primary big" data-action="buy">Scans kaufen</button>
       <button class="btn big" data-action="code">Anderen Kauf-Code eingeben</button>
       ${w.consent ? '<button class="btn ghost big" data-action="revoke">Einwilligung widerrufen</button>' : ''}
-      <button class="btn ghost big" data-action="wd">Vertrag widerrufen</button>
     </div>
     ${!st.scan ? '<p class="muted small center-text">Der KI-Scan ist noch nicht freigeschaltet.</p>' : ''}`, {
     buy: () => openShop(),

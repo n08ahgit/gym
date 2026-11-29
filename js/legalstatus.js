@@ -6,11 +6,10 @@
 // Ohne Abhängigkeiten, damit auch die Startseite es nutzen kann.
 // =============================================================
 
+// 29.11.2026: Kein Verkauf mehr (Gewerbe storniert) → nur noch Datenschutz + Lizenzen.
+// AGB, Widerrufsbelehrung und Impressum liegen in der Git-Historie (v3.37.6), falls es wieder losgeht.
 export const LEGAL = {
-  impressum: 'Impressum',
   datenschutz: 'Datenschutz',
-  agb: 'AGB',
-  widerruf: 'Widerrufsbelehrung',
   lizenzen: 'Lizenzen',
 };
 

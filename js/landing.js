@@ -152,7 +152,7 @@ async function render() {
     <footer class="ld-foot">
       <button class="text-btn" data-web>Ohne Installation im Browser ausprobieren</button>
       <nav class="ld-legal" aria-label="Rechtliches">
-        ${['impressum', 'datenschutz', 'agb', 'widerruf', 'lizenzen'].map((k) => `<a href="legal/${k}.html" data-legal="${k}" hidden>${LEGAL[k]}</a>`).join('')}<a href="?app&amp;widerruf">Vertrag widerrufen</a>
+        ${['datenschutz', 'lizenzen'].map((k) => `<a href="legal/${k}.html" data-legal="${k}" hidden>${LEGAL[k]}</a>`).join('')}
       </nav>
     </footer>`;
 
