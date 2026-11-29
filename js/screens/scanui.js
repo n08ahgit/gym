@@ -165,7 +165,7 @@ function openResult(r) {
 export async function openShop(reason = '') {
   const st = await shopStatus(true);
   const w = await walletStatus().catch(() => ({}));
-  const price = euro(st.price || 2.99);
+  const price = euro(st.price || 3.99);
   const n = (st.credits || 1000).toLocaleString('de-DE');
   const closed = !st.sales;
   openSheet(`<h2 class="sheet-title">KI-Scans kaufen</h2>
