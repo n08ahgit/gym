@@ -4,7 +4,7 @@
 //
 // Pflichten aus dem Rechts-Check: Einwilligung + „ab 18“ vor dem ersten Scan,
 // Hinweis „KI-Schätzung – kann falsch sein“ unter jedem Ergebnis, KI-Einträge
-// mit quelle: 'ki', Bestellseite mit Preis + § 19-Hinweis + Links + „Jetzt kaufen“,
+// mit quelle: 'ki', Bestellseite mit Preis + § 19-Hinweis + Links + „Zahlungspflichtig bestellen“,
 // Widerrufsbutton ohne Login erreichbar.
 // =============================================================
 
@@ -170,17 +170,18 @@ export async function openShop(reason = '') {
   const closed = !st.sales;
   openSheet(`<h2 class="sheet-title">KI-Scans kaufen</h2>
     ${reason ? `<p class="sheet-sub">${esc(reason)}</p>` : ''}
+    <p class="muted small">Nur für Verbraucher ab 18 Jahren mit Wohnsitz in der EU. Zahlung per Kredit- oder Debitkarte über Stripe.</p>
     <div class="order-card">
       <div class="order-line"><span><b>${n} KI-Scans</b><br><span class="muted small">Einmalkauf, kein Abo · verfallen nicht · für den KI-Kalorien-Scan (Foto oder Text) in dieser Web-App · braucht Internet, für Fotos eine Kamera</span></span><b class="order-price">${price}</b></div>
       <div class="order-line total"><span>Gesamtpreis</span><b>${price}</b></div>
-      <p class="muted small">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+      <p class="muted small">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Keine weiteren Kosten, keine Laufzeit. Es gilt das gesetzliche Gewährleistungsrecht.</p>
       ${w.left != null ? `<p class="muted small">Aktuell übrig: ${w.left} Scans</p>` : ''}
     </div>
     <label class="check-row"><input type="checkbox" id="bAge"><span>Ich bin mindestens 18 Jahre alt und wohne in der EU.</span></label>
     <label class="check-row"><input type="checkbox" id="bStart"><span>Ich verlange, dass die Scans sofort freigeschaltet werden. Mir ist bekannt, dass ich bei einem Widerruf Wertersatz für bereits genutzte Scans leiste.</span></label>
     <label class="check-row"><input type="checkbox" id="bAgb"><span>Ich habe die <button class="text-btn" data-action="agb">AGB</button> und die <button class="text-btn" data-action="wb">Widerrufsbelehrung</button> gelesen und akzeptiere die AGB. <button class="text-btn" data-action="ds">Datenschutz</button></span></label>
     <div class="sheet-actions">
-      <button class="btn primary big" data-action="buy"${closed ? ' disabled' : ''}>Jetzt kaufen</button>
+      <button class="btn primary big" data-action="buy"${closed ? ' disabled' : ''}>Zahlungspflichtig bestellen</button>
       ${closed ? `<p class="muted small center-text">${st.offline ? 'Keine Verbindung.' : `Kaufen ist ab ${String(st.salesFrom || '2026-12-01').split('-').reverse().join('.')} möglich, sobald alles freigeschaltet ist.`}</p>` : '<p class="muted small center-text">Danach geht es zur sicheren Zahlungsseite von Stripe.</p>'}
       <button class="text-btn muted" data-action="code">Kauf-Code von einem anderen Gerät eingeben</button>
     </div>`, {
@@ -193,7 +194,7 @@ export async function openShop(reason = '') {
       if (!age || !start || !agb) return toast('Bitte alle drei Punkte bestätigen');
       el.disabled = true; el.textContent = 'Weiter zur Zahlung …';
       try { await startCheckout({ age18: true, eu: true, start: true, agb: true }); }
-      catch (e) { el.disabled = false; el.textContent = 'Jetzt kaufen'; toast(e.message); }
+      catch (e) { el.disabled = false; el.textContent = 'Zahlungspflichtig bestellen'; toast(e.message); }
     },
   });
 }
@@ -271,12 +272,12 @@ export function openWiderruf() {
       openSheet(`<h2 class="sheet-title">Widerruf bestätigen</h2>
         <p>Name: <b>${esc(f.name)}</b><br>E-Mail: <b>${esc(f.email)}</b>${f.order ? `<br>Bestellnummer: <b>${esc(f.order)}</b>` : ''}</p>
         <p>${esc(f.text)}</p>
-        <div class="sheet-actions"><button class="btn primary big" data-action="send">Widerruf jetzt bestätigen</button><button class="btn ghost big" data-action="back">Zurück</button></div>`, {
+        <div class="sheet-actions"><button class="btn primary big" data-action="send">Widerruf bestätigen</button><button class="btn ghost big" data-action="back">Zurück</button></div>`, {
         back: () => openWiderruf(),
         send: async (el) => {
           el.disabled = true; el.textContent = 'Sende …';
           const r = await sendWiderruf(f).catch(() => ({ ok: false }));
-          if (!r.ok) { el.disabled = false; el.textContent = 'Widerruf jetzt bestätigen'; return toast(r.error || 'Senden fehlgeschlagen – bitte nochmal'); }
+          if (!r.ok) { el.disabled = false; el.textContent = 'Widerruf bestätigen'; return toast(r.error || 'Senden fehlgeschlagen – bitte nochmal'); }
           openSheet(`<h2 class="sheet-title">Widerruf eingegangen</h2>
             <p>Eingegangen am <b>${new Date(r.at).toLocaleString('de-DE')}</b>.${r.mailed ? ' Eine Eingangsbestätigung ist per E-Mail unterwegs.' : ''}</p>
             <p>${r.refunded ? 'Der Betrag wird auf dein Zahlungsmittel zurückerstattet (meist 5–10 Tage), die restlichen Scans dieses Pakets sind gesperrt.' : 'Wir prüfen deinen Widerruf und melden uns per E-Mail.'}</p>

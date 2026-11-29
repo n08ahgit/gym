@@ -109,7 +109,7 @@ async function render() {
     <header class="ld-hero">
       <div class="ld-brand"><img class="ld-icon" src="icons/icon-192.png" alt="" width="72" height="72"><span><b>ITERLIFT</b><small>built by repetition</small></span></div>
       <h1>Dein Training.<br>Klar geplant, sauber getrackt.</h1>
-      <p class="ld-lead">Trainingsplan, Workout-Tracker mit Pausen-Timer, Kalorien, Fortschritt und Rangliste mit Freunden. Kostenlos, ohne Konto, ohne Werbung. Für iPhone und Android.</p>
+      <p class="ld-lead">Trainingsplan, Workout-Tracker mit Pausen-Timer, Kalorien, Fortschritt und Rangliste mit Freunden. Kostenlos, ohne Werbung, auch ohne Konto nutzbar. Für iPhone und Android.</p>
       <a class="btn primary big ld-cta" href="#installieren">${isIOS || isAndroid ? 'App installieren' : 'So bekommst du die App'}</a>
     </header>
 
@@ -142,8 +142,8 @@ async function render() {
 
     <section class="ld-section">
       <h2>Häufige Fragen</h2>
-      <details><summary>Kostet das etwas?</summary><p>Nein. Kein Abo, keine Werbung, kein Konto.</p></details>
-      <details><summary>Wo liegen meine Daten?</summary><p>Nur auf deinem Handy. Die App macht täglich automatisch eine Sicherung und erinnert dich, eine Kopie in iCloud Drive zu speichern.</p></details>
+      <details><summary>Kostet das etwas?</summary><p>Die App ist kostenlos – kein Abo, keine Werbung, ein Konto ist freiwillig. Nur der optionale KI-Kalorien-Scan kostet etwas: Scan-Pakete als Einmalkauf, ohne Abo.</p></details>
+      <details><summary>Wo liegen meine Daten?</summary><p>Auf deinem Handy. Die App macht täglich automatisch eine Sicherung und erinnert dich, eine Kopie in iCloud Drive zu speichern. Mit dem freiwilligen Konto werden sie Ende-zu-Ende verschlüsselt zwischen deinen Geräten abgeglichen.</p></details>
       <details><summary>Bekomme ich neue Funktionen?</summary><p>Ja, automatisch. Beim Öffnen lädt die App neue Versionen selbst – deine Daten bleiben erhalten.</p></details>
       <details><summary>Bekomme ich Mitteilungen?</summary><p>Wenn du willst: In den Einstellungen einschalten, dann meldet sich die App 10 Sekunden vor Ende jeder Pause (ab iOS 16.4).</p></details>
       <details><summary>Was sieht ein Freund von mir?</summary><p>Nur deinen Namen und Kennzahlen wie Trainings, Streak, Volumen und Kraftwerte – keine einzelnen Workouts.</p></details>
