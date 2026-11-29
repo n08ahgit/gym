@@ -85,7 +85,7 @@ export async function scanCode({ onCode, onCancel = () => {} }) {
     }
   } catch (e) {
     end();
-    toast(e?.name === 'NotAllowedError' ? 'Kamera nicht erlaubt – in den Einstellungen für „Gym“ freigeben' : 'Kamera nicht verfügbar – Nummer eintippen');
+    toast(e?.name === 'NotAllowedError' ? 'Kamera nicht erlaubt – in den Einstellungen für „ITERLIFT“ freigeben' : 'Kamera nicht verfügbar – Nummer eintippen');
     openCodeSheet(onCode);
   }
 }

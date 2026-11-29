@@ -20,7 +20,7 @@ export function pushNote() {
   if (st === 'on' || st === 'not-configured') return '';
   const text = {
     off: 'Mitteilungen sind aus – ohne sie kommt keine Erinnerung.',
-    denied: 'Mitteilungen sind blockiert. In den Handy-Einstellungen für „Gym“ erlauben.',
+    denied: 'Mitteilungen sind blockiert. In den Handy-Einstellungen für „ITERLIFT“ erlauben.',
     'not-installed': 'Erinnerungen gehen nur, wenn die App auf dem Home-Bildschirm ist (Teilen → „Zum Home-Bildschirm“).',
     unsupported: 'Dieses Gerät unterstützt keine Mitteilungen.',
   }[st];

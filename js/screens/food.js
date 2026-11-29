@@ -241,11 +241,11 @@ function openAddSheet() {
   let online = [];
   let timer, ctrl;
   const list = () => {
-    const tag = (f) => (f.meal ? ' <span class="uni-tag">Gericht</span>' : f.mine ? ` <span class="uni-tag mine">${f.code ? 'Gescannt' : 'Eigenes'}</span>` : f.shared ? ' <span class="uni-tag shared">Gym-Nutzer</span>' : '');
+    const tag = (f) => (f.meal ? ' <span class="uni-tag">Gericht</span>' : f.mine ? ` <span class="uni-tag mine">${f.code ? 'Gescannt' : 'Eigenes'}</span>` : f.shared ? ' <span class="uni-tag shared">ITERLIFT-Nutzer</span>' : '');
     const item = (f, i) => `<button class="drink" data-action="pick" data-i="${i}"><span class="drink-name">${esc(f.name)}${tag(f)}</span>
       <span class="drink-meta">${f.meal ? `<b>${fmtBig(f.kcal * f.portion / 100)}</b> kcal · ${fmtNum(Math.round(f.p * f.portion / 10) / 10)} g P <small>/Portion</small>` : `<b>${f.kcal}</b> kcal · ${fmtNum(f.p)} g P <small>/100 ${f.liquid ? 'ml' : 'g'}</small>`}</span></button>`;
     return (results.length ? results.map((f, i) => item(f, i)).join('') : '')
-      + (online.length ? `<div class="drinks-sep">Online (Gym-Nutzer + Open Food Facts)</div>${online.map((f, i) => item(f, results.length + i)).join('')}` : '')
+      + (online.length ? `<div class="drinks-sep">Online (ITERLIFT-Nutzer + Open Food Facts)</div>${online.map((f, i) => item(f, results.length + i)).join('')}` : '')
       || '<p class="muted small pad">Nichts gefunden – unten „Schnell eintragen“ nutzen.</p>';
   };
   const redraw = () => { const el = document.getElementById('foodRes'); if (el) el.innerHTML = list(); };
@@ -274,7 +274,7 @@ function openAddSheet() {
     </div>
     <p class="note">Ohne kcal-Angabe rechnet die App aus den Makros: Protein und KH je 4 kcal/g, Fett 9 kcal/g.</p>
     <div class="sheet-actions"><button class="btn big" data-action="quick">Eintragen</button></div>
-    <p class="source">Lebensmittel: eingebaute Liste und ${DB_SOURCE}. Markenprodukte: von Gym-Nutzern gescannt und Open Food Facts (online).</p>`, {
+    <p class="source">Lebensmittel: eingebaute Liste und ${DB_SOURCE}. Markenprodukte: von ITERLIFT-Nutzern gescannt und Open Food Facts (online).</p>`, {
     inputs: {
       q: (el) => {
         const q = el.value;
@@ -339,7 +339,7 @@ function openAmountSheet(food) {
     <div class="sheet-actions"><button class="btn primary big" data-action="log">Eintragen</button>
       ${food.meal ? '<div class="row"><button class="btn" data-action="editMeal">Gericht bearbeiten</button><button class="btn ghost danger" data-action="delMeal">Löschen</button></div>' : ''}
       ${food.mine ? `<div class="row"><button class="btn" data-action="editFood">${food.code ? 'Nährwerte ändern' : 'Bearbeiten'}</button><button class="btn ghost danger" data-action="delFood">Aus Liste</button></div>` : ''}</div>
-    ${food.mine || food.shared ? `<p class="source">${food.code ? `Barcode ${esc(food.code)} · für alle Gym-Nutzer` : 'Selbst angelegt · nur für dich'}${food.shared && !food.mine ? ' · <button class="text-btn" data-action="report">Eintrag melden</button>' : ''}</p>` : ''}`, {
+    ${food.mine || food.shared ? `<p class="source">${food.code ? `Barcode ${esc(food.code)} · für alle ITERLIFT-Nutzer` : 'Selbst angelegt · nur für dich'}${food.shared && !food.mine ? ' · <button class="text-btn" data-action="report">Eintrag melden</button>' : ''}</p>` : ''}`, {
     report: () => import('./scanui.js').then((m) => m.openReport('food', food.code, food.name)),
     editFood: () => openFoodForm(food),
     delFood: async () => {
@@ -481,7 +481,7 @@ const mealItemsHtml = () => mst.items.map((x, i) => `<div class="meal-item">
     <label class="field mini"><input inputmode="decimal" value="${x.g}" data-input="mg" data-i="${i}"><span>${x.food.liquid ? 'ml' : 'g'}</span></label>
     <button class="icon-btn sm" data-action="rmItem" data-i="${i}" aria-label="Entfernen">${ICON.x}</button></div>`).join('');
 const mealResHtml = () => [...mRes, ...mOnline].slice(0, 25).map((f, i) => `<button class="drink" data-action="addItem" data-i="${i}">
-    <span class="drink-name">${esc(f.name)}${f.mine ? ` <span class="uni-tag mine">${f.code ? 'Gescannt' : 'Eigenes'}</span>` : f.shared ? ' <span class="uni-tag shared">Gym-Nutzer</span>' : ''}</span><span class="drink-meta"><b>${f.kcal}</b> kcal <small>/100 ${f.liquid ? 'ml' : 'g'}</small></span></button>`).join('');
+    <span class="drink-name">${esc(f.name)}${f.mine ? ` <span class="uni-tag mine">${f.code ? 'Gescannt' : 'Eigenes'}</span>` : f.shared ? ' <span class="uni-tag shared">ITERLIFT-Nutzer</span>' : ''}</span><span class="drink-meta"><b>${f.kcal}</b> kcal <small>/100 ${f.liquid ? 'ml' : 'g'}</small></span></button>`).join('');
 function mealRedraw() {
   const a = document.getElementById('mItems'), b = document.getElementById('mSum');
   if (a) a.innerHTML = mealItemsHtml();
@@ -593,7 +593,7 @@ function openFoodForm(food = null, code = food?.code || '', onSaved = openAmount
   let cat = food?.cat || '', liquid = !!food?.liquid;
   const field = (id, label, val, ph = '0') => `<label class="gfield"><span>${label}</span><input id="${id}" inputmode="decimal" value="${val}" placeholder="${ph}" autocomplete="off"></label>`;
   openSheet(`<h2 class="sheet-title">${food?.mine ? 'Lebensmittel ändern' : 'Eigenes Lebensmittel'}</h2>
-    <p class="muted small sheet-sub">${code ? `Barcode ${esc(code)} – wird für <b>alle Gym-Nutzer</b> gespeichert, damit der Scan beim nächsten Mal sofort klappt.` : 'Nur für dich. Steht danach beim Eintragen ganz oben.'}</p>
+    <p class="muted small sheet-sub">${code ? `Barcode ${esc(code)} – wird für <b>alle ITERLIFT-Nutzer</b> gespeichert, damit der Scan beim nächsten Mal sofort klappt.` : 'Nur für dich. Steht danach beim Eintragen ganz oben.'}</p>
     <label class="gfield"><span>Name</span><input id="nfName" value="${esc(food?.name || '')}" placeholder="z. B. Magerquark (Milsani)" maxlength="60" autocomplete="off"></label>
     <h3 class="sheet-h">Nährwerte je 100 <span id="nfU">${liquid ? 'ml' : 'g'}</span> (von der Packung)</h3>
     <div class="nf-grid">

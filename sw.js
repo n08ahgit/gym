@@ -7,7 +7,7 @@
 // eine neue Version sofort (während eines Workouts erst danach).
 // =============================================================
 
-const CACHE = 'gym-v88';
+const CACHE = 'gym-v89';
 
 const FILES = [
   './',
@@ -87,6 +87,7 @@ const FILES = [
   './js/screens/prsheet.js',
   './js/screens/expick.js',
   './js/account.js',
+  './js/move.js',
   './js/scan.js',
   './js/screens/scanui.js',
   './js/screens/legal.js',

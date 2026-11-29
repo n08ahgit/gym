@@ -422,7 +422,8 @@ function openBackupSheet() {
     <div class="stack">
       <button class="btn primary big" data-action="export">${ICON.share} Backup-Datei sichern</button>
       <label class="btn big file-btn">Backup importieren<input type="file" accept="application/json,.json" id="importFile" hidden></label>
-    </div>`, sheetActs(openBackupSheet));
+      <button class="btn big" data-action="moveIn">Umzugscode eingeben</button>
+    </div>`, { ...sheetActs(openBackupSheet), moveIn: () => import('../app.js').then((m) => m.openMoveIn()) });
   const sheet = document.getElementById('sheet');
   sheet.querySelector('#importFile').addEventListener('change', onImport);
   fillSnapshots(sheet);
@@ -453,7 +454,7 @@ function pushCard() {
     'not-configured': 'Noch nicht eingerichtet: Der Push-Server fehlt (siehe README, Abschnitt „Pausen-Mitteilung“).',
     'not-installed': 'Funktioniert nur in der App vom Home-Bildschirm (Safari → Teilen → Zum Home-Bildschirm), ab iOS 16.4.',
     unsupported: 'Dieses Gerät unterstützt keine Web-Mitteilungen (iOS 16.4 oder neuer nötig).',
-    denied: 'Mitteilungen sind blockiert. Erlauben unter iPhone-Einstellungen → Mitteilungen → Gym.',
+    denied: 'Mitteilungen sind blockiert. Erlauben unter iPhone-Einstellungen → Mitteilungen → ITERLIFT.',
     off: 'Für die Mitteilung 10 Sekunden vor Pausenende und deine Supplement-Erinnerungen – auch bei geschlossener App und gesperrtem Handy.',
     on: 'An. Pausenende: 10 Sekunden vorher kommt eine Mitteilung, wenn du die App verlassen hast (in der App piept sie). Supplements: zur eingestellten Uhrzeit.',
   }[st];
@@ -473,7 +474,7 @@ async function checkDelivery(manual) {
     const r = await lastDelivery();
     let msg;
     if (!r || r.none) msg = 'Noch keine Zustellung beim Server.';
-    else if (r.status >= 200 && r.status < 300) msg = `Apple hat die Mitteilung angenommen (${r.status}). Kommt sie nicht an: iPhone-Einstellungen → Mitteilungen → Gym → Mitteilungen erlauben, Fokus/Nicht stören aus.`;
+    else if (r.status >= 200 && r.status < 300) msg = `Apple hat die Mitteilung angenommen (${r.status}). Kommt sie nicht an: iPhone-Einstellungen → Mitteilungen → ITERLIFT → Mitteilungen erlauben, Fokus/Nicht stören aus.`;
     else msg = `Fehler bei Apple: ${r.status} ${r.text || ''}`;
     const el = document.getElementById('pushDiag');
     if (el) el.textContent = `${diagnose()} · Letzte Zustellung: ${msg}`;

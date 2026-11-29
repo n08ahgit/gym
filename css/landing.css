@@ -10,6 +10,9 @@
 
 /* Hero */
 .ld-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 8px 2px 8px; }
+.ld-brand { display: flex; align-items: center; gap: 14px; }
+.ld-brand b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1; }
+.ld-brand small { display: block; margin-top: 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
 .ld-icon { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 10px 30px rgba(0, 0, 0, 0.45); }
 .ld-lead { color: var(--muted); font-size: 1.059rem; line-height: 1.5; max-width: 34em; }
 .ld-cta { width: auto; padding: 0 28px; text-decoration: none; margin-top: 4px; }

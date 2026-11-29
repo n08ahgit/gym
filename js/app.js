@@ -647,22 +647,85 @@ if (['food', 'progress'].includes(qs.get('tab')) && !hasActive()) {
   if (qs.get('bw')) openWeigh();
   history.replaceState(null, '', location.pathname + '?app');
 }
-// Alte Adresse (GitHub Pages) → Umzugshinweis: Daten per Konto oder Datensicherung mitnehmen
-const NEW_HOME = 'https://gymapp-de.pages.dev';
-if (/github\.io$/.test(location.hostname) && !window.GYM_DEMO) {
-  const bar = document.createElement('button');
-  bar.className = 'move-bar';
-  bar.textContent = 'Die App ist umgezogen – so nimmst du deine Daten mit';
-  bar.addEventListener('click', () => openSheet(`<h2 class="sheet-title">Neue Adresse</h2>
-    <p>Die App läuft jetzt unter <b>gymapp-de.pages.dev</b>. Deine Daten liegen auf dieser alten Adresse – so nimmst du sie mit:</p>
-    <ol class="move-steps"><li><b>Mit Konto (am einfachsten):</b> hier Einstellungen → „Konto“ → Konto erstellen. Dann die neue Adresse öffnen, zum Home-Bildschirm hinzufügen und dort mit demselben Namen und Passwort anmelden – alles ist da.</li>
-    <li><b>Ohne Konto:</b> hier Einstellungen → „Datensicherung“ → exportieren, dann in der neuen App importieren.</li></ol>
-    <p class="muted small">Mitteilungen danach in der neuen App wieder einschalten.</p>
-    <div class="sheet-actions"><a class="btn primary big" href="${NEW_HOME}/?app">Neue Adresse öffnen</a><button class="btn big" data-action="acct">Konto erstellen</button></div>`, {
-    acct: () => { closeSheet(); go('settings'); import('./screens/settings.js').then((m) => setTimeout(() => m.openAccountSheet('register'), 400)); },
-  }));
-  document.body.appendChild(bar);
+// ---------- Umzug: alte Adresse → iterlift.com (Daten per Umzugscode mitnehmen) ----------
+let mv = null;
+const moveTarget = () => (mv.MOVE_LIVE ? mv.NEW_HOME : 'https://gymapp-de.pages.dev');
+const moveHost = () => moveTarget().replace('https://', '');
+
+/** Alte App: Umzugscode erzeugen und erklären, wie es weitergeht. */
+export function openMoveOut() {
+  const acctUser = (() => { try { return JSON.parse(localStorage.getItem('gym.acct') || 'null')?.u; } catch { return null; } })();
+  openSheet(`<h2 class="sheet-title">Neue Adresse: ${moveHost()}</h2>
+    <p>Die App heißt jetzt <b>ITERLIFT</b> und läuft unter <b>${moveHost()}</b>. Deine Daten liegen noch hier – so nimmst du alles mit:</p>
+    ${acctUser ? `<p class="muted small">Du hast ein Konto (<b>${esc(acctUser)}</b>): Neue Adresse öffnen, zum Home-Bildschirm hinzufügen, dort anmelden – fertig. Oder den Umzugscode nehmen.</p>` : ''}
+    <div id="moveBox"><button class="btn primary big full" data-action="mkcode">Umzugscode erstellen</button></div>
+    <p class="muted small">Mitteilungen danach in der neuen App wieder einschalten.</p>`, {
+    mkcode: async (el) => {
+      el.disabled = true; el.textContent = 'Daten werden verschlüsselt …';
+      try {
+        const code = await mv.startMove();
+        const link = `${moveTarget()}/?app&umzug=${code}`;
+        document.getElementById('moveBox').innerHTML = `<div class="move-code" aria-label="Umzugscode">${mv.fmtCode(code)}</div>
+          <button class="btn big full" data-action="copycode" data-code="${code}">${ICON.copy || ''} Code kopieren</button>
+          <ol class="move-steps"><li>Code kopieren (gilt 7 Tage).</li><li><b>${moveHost()}</b> öffnen und zum Home-Bildschirm hinzufügen.</li><li>Neue App öffnen → „Daten übernehmen“ → Code einfügen.</li></ol>
+          <a class="btn primary big full" href="${link}">Neue Adresse öffnen</a>
+          <p class="muted small">Die alte App kannst du danach löschen.</p>`;
+      } catch (e) {
+        el.disabled = false; el.textContent = 'Nochmal versuchen';
+        toast(e.message || 'Hat nicht geklappt – Internet an?');
+      }
+    },
+    copycode: async (el) => {
+      try { await navigator.clipboard.writeText(el.dataset.code); toast('Code kopiert'); } catch { prompt('Umzugscode:', mv.fmtCode(el.dataset.code)); }
+    },
+  });
 }
+
+/** Neue App: Umzugscode eingeben → Daten übernehmen. */
+export function openMoveIn(prefill = '') {
+  openSheet(`<h2 class="sheet-title">Daten übernehmen</h2>
+    <p class="muted small sheet-sub">Code aus der alten App eingeben (alte App → Hinweis „Neue Adresse“ → Umzugscode erstellen).</p>
+    <input id="mvCode" class="input move-input" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="${esc(prefill)}">
+    ${mv.hasOwnData() ? '<p class="small warn-text">Achtung: Die Daten auf diesem Gerät werden dabei ersetzt.</p>' : ''}
+    <div class="stack"><button class="btn big" data-action="paste">Einfügen</button><button class="btn primary big" data-action="take">Übernehmen</button></div>`, {
+    paste: async () => { try { document.getElementById('mvCode').value = mv.fmtCode(mv.cleanCode(await navigator.clipboard.readText()) || 'X'); } catch { toast('Bitte lange ins Feld tippen → Einfügen'); } },
+    take: async (el) => {
+      el.disabled = true;
+      try {
+        await mv.finishMove(document.getElementById('mvCode').value);
+        closeSheet(); document.querySelector('.move-in')?.remove(); render(); toast('Alles übernommen – willkommen bei ITERLIFT');
+      } catch (e) { el.disabled = false; toast(e.message || 'Hat nicht geklappt'); }
+    },
+  });
+}
+
+import('./move.js').then((m) => {
+  mv = m;
+  if (window.GYM_DEMO) return;
+  // Alte Adresse: Hinweis-Leiste
+  if (/github\.io$/.test(location.hostname) || (mv.MOVE_LIVE && mv.onOldHome())) {
+    const bar = document.createElement('button');
+    bar.className = 'move-bar';
+    bar.textContent = 'Neue Adresse: ' + moveHost() + ' – so nimmst du deine Daten mit';
+    bar.addEventListener('click', openMoveOut);
+    document.body.appendChild(bar);
+  }
+  // Neue Adresse, noch leer: Daten aus der alten App holen
+  if (mv.onNewHome() && !mv.hasOwnData() && !qs.get('umzug')) {
+    const bar = document.createElement('button');
+    bar.className = 'move-bar move-in';
+    bar.textContent = 'Von der alten App? Hier deine Daten übernehmen';
+    bar.addEventListener('click', () => openMoveIn());
+    document.body.appendChild(bar);
+  }
+  // Link aus der alten App (?umzug=CODE): leeres Gerät → sofort übernehmen, sonst erst fragen
+  const code = qs.get('umzug');
+  if (code) {
+    history.replaceState(null, '', location.pathname + '?app');
+    if (mv.hasOwnData()) setTimeout(() => openMoveIn(mv.fmtCode(mv.cleanCode(code))), 600);
+    else mv.finishMove(code).then(() => { render(); toast('Alles übernommen – willkommen bei ITERLIFT'); }).catch(() => setTimeout(() => openMoveIn(mv.fmtCode(mv.cleanCode(code))), 600));
+  }
+});
 
 // Rückkehr von der Stripe-Zahlungsseite bzw. Link „Vertrag widerrufen“ (aus Mail/Startseite)
 const kauf = qs.get('kauf');
