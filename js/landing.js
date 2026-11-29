@@ -105,7 +105,7 @@ async function render() {
   document.title = 'ITERLIFT – Trainingsplan & Workout-Tracker';
   const root = document.getElementById('app');
   root.className = 'landing';
-  root.innerHTML = `${/github\.io$/.test(location.hostname) ? '<a class="ld-move" href="https://gymapp-de.pages.dev">Die App ist umgezogen: <b>gymapp-de.pages.dev</b> →</a>' : ''}
+  root.innerHTML = `${/(github\.io|pages\.dev)$/.test(location.hostname) ? '<a class="ld-move" href="https://iterlift.com">Die App heißt jetzt ITERLIFT: <b>iterlift.com</b> →</a>' : ''}
     <header class="ld-hero">
       <div class="ld-brand"><img class="ld-icon" src="icons/icon-192.png" alt="" width="72" height="72"><span><b>ITERLIFT</b><small>built by repetition</small></span></div>
       <h1>Dein Training.<br>Klar geplant, sauber getrackt.</h1>

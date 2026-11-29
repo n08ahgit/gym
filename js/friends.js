@@ -2,7 +2,7 @@
 // friends.js – Wettbewerb mit Freunden, ganz ohne Server
 //
 // Jeder hat einen kurzen Code (z. B. K7Q2MX) und einen Link
-// gymapp-de.pages.dev/f/K7Q2MX. Die App legt Name + Kennzahlen (keine
+// iterlift.com/f/K7Q2MX. Die App legt Name + Kennzahlen (keine
 // Trainingsdetails) unter diesem Code beim eigenen Cloudflare-Server ab
 // und aktualisiert sie automatisch. Freunde fügen den Code einmal hinzu,
 // danach holt die App deren Stand selbst. Ältere lange Links (#f=…) gehen weiter.

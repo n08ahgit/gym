@@ -16,7 +16,7 @@ import { exportJSON, importJSON, data } from './store.js';
 export const NEW_HOST = 'iterlift.com';
 export const NEW_HOME = 'https://iterlift.com';
 /** Erst auf true stellen, wenn iterlift.com wirklich erreichbar ist. */
-export const MOVE_LIVE = false;
+export const MOVE_LIVE = true;
 
 /** Läuft die App noch unter einer alten Adresse? */
 export const onOldHome = () => /(\.pages\.dev|\.github\.io)$/.test(location.hostname);
