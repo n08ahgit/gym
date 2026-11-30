@@ -710,14 +710,7 @@ import('./move.js').then((m) => {
     bar.addEventListener('click', openMoveOut);
     document.body.appendChild(bar);
   }
-  // Neue Adresse, noch leer: Daten aus der alten App holen
-  if (mv.onNewHome() && !mv.hasOwnData() && !qs.get('umzug')) {
-    const bar = document.createElement('button');
-    bar.className = 'move-bar move-in';
-    bar.textContent = 'Von der alten App? Hier deine Daten übernehmen';
-    bar.addEventListener('click', () => openMoveIn());
-    document.body.appendChild(bar);
-  }
+  // Keine Leiste mehr auf der Hauptadresse: Umzugscode bei Bedarf über Einstellungen → Datensicherung.
   // Link aus der alten App (?umzug=CODE): leeres Gerät → sofort übernehmen, sonst erst fragen
   const code = qs.get('umzug');
   if (code) {
